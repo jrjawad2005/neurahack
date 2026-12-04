@@ -1,0 +1,31 @@
+event_id,dma_id,event_type,onset_ts,end_ts,magnitude_kl_day,notes
+EV-001,DMA-VAL-001,heat_plus_leak,2025-10-18T00:00:00Z,,9.1,linear ramp over 8 days; heat days 46-50
+EV-002,DMA-VAL-002,control,,,,
+EV-003,DMA-VAL-003,heat_surge,2025-10-14T00:00:00Z,2025-10-18T00:00:00Z,,"consumption+inflow up, NF flat"
+EV-004,DMA-VAL-004,heat_plus_leak,2025-10-08T00:00:00Z,,12.0,linear ramp over 8 days; heat days 37-41
+EV-005,DMA-VAL-005,billing_batch,2025-10-15T00:00:00Z,,,metered consumption only
+EV-006,DMA-VAL-006,incipient_leak,2025-10-08T00:00:00Z,,19.9,noisy meters; linear ramp over 10 days
+EV-007,DMA-VAL-007,control,,,,
+EV-008,DMA-VAL-008,billing_batch,2025-10-13T00:00:00Z,,,metered consumption only
+EV-009,DMA-VAL-009,billing_batch,2025-10-08T00:00:00Z,,,metered consumption only
+EV-010,DMA-VAL-010,billing_batch,2025-10-07T00:00:00Z,,,metered consumption only
+EV-011,DMA-VAL-011,heat_surge,2025-10-08T00:00:00Z,2025-10-11T00:00:00Z,,"consumption+inflow up, NF flat"
+EV-012,DMA-VAL-012,heat_surge,2025-10-17T00:00:00Z,2025-10-19T00:00:00Z,,"consumption+inflow up, NF flat"
+EV-013,DMA-VAL-013,heat_surge,2025-10-20T00:00:00Z,2025-10-22T00:00:00Z,,"consumption+inflow up, NF flat"
+EV-014,DMA-VAL-014,incipient_leak,2025-10-10T00:00:00Z,,32.9,linear ramp over 8 days
+EV-015,DMA-VAL-015,incipient_leak,2025-10-20T00:00:00Z,,18.0,noisy meters; linear ramp over 10 days
+EV-016,DMA-VAL-016,burst,2025-10-06T00:00:00Z,,44.2,step
+EV-017,DMA-VAL-017,incipient_leak,2025-10-16T00:00:00Z,,31.7,linear ramp over 13 days
+EV-018,DMA-VAL-018,burst,2025-10-12T00:00:00Z,,115.2,step
+EV-019,DMA-VAL-019,control,,,,
+EV-020,DMA-VAL-020,incipient_leak,2025-10-14T00:00:00Z,,17.6,linear ramp over 11 days
+EV-021,DMA-VAL-021,burst,2025-10-06T00:00:00Z,,134.5,step
+EV-022,DMA-VAL-022,billing_batch,2025-10-09T00:00:00Z,,,metered consumption only
+EV-023,DMA-VAL-023,incipient_leak,2025-10-14T00:00:00Z,,18.0,linear ramp over 10 days
+EV-024,DMA-VAL-024,incipient_leak,2025-10-17T00:00:00Z,,6.5,noisy meters; linear ramp over 6 days
+EV-025,DMA-VAL-025,burst,2025-10-09T00:00:00Z,,66.1,step
+EV-026,DMA-VAL-026,burst,2025-10-07T00:00:00Z,,71.8,step
+EV-027,DMA-VAL-027,burst,2025-10-07T00:00:00Z,,200.3,step
+EV-028,DMA-VAL-028,control,,,,
+EV-029,DMA-VAL-029,incipient_leak,2025-10-08T00:00:00Z,,42.8,linear ramp over 9 days
+EV-030,DMA-VAL-030,heat_plus_leak,2025-10-11T00:00:00Z,,17.1,noisy meters; linear ramp over 13 days; heat days 38-41

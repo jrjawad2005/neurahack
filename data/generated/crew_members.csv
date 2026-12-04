@@ -1,0 +1,15 @@
+member_id,crew_id,full_name,role,duty_status,phone_ext
+STF-001,CREW-N1,Rafiq Hossain,crew_lead,on_duty,2101
+STF-002,CREW-N1,Tanvir Ahmed,acoustic_technician,on_duty,2102
+STF-003,CREW-N1,Nusrat Jahan,acoustic_technician,on_duty,2103
+STF-004,CREW-N2,Kamal Uddin,crew_lead,on_duty,2201
+STF-005,CREW-N2,Shahidul Islam,pipe_fitter,on_duty,2202
+STF-006,CREW-N2,Mizanur Rahman,pipe_fitter,on_duty,2203
+STF-007,CREW-N2,Abdul Karim,excavator_operator,on_duty,2204
+STF-008,CREW-D1,Farhana Akter,crew_lead,off_duty,3101
+STF-009,CREW-D1,Sajib Das,acoustic_technician,off_duty,3102
+STF-010,CREW-D2,Mahmudul Hasan,engineer,off_duty,3201
+STF-011,CREW-D2,Rumana Begum,pressure_technician,off_duty,3202
+STF-012,CREW-D3,Arif Chowdhury,meter_auditor,off_duty,3301
+STF-013,CREW-D3,Sharmin Sultana,meter_auditor,on_leave,3302
+STF-014,CREW-D3,Jahid Hasan,data_clerk,off_duty,3303

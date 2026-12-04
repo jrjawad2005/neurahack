@@ -1,0 +1,3 @@
+dma_id,ts,metered_consumption_kl,night_flow_kl_h,inflow_kl,data_quality_flags,ground_truth_tag,record_source,generator
+DMA-BRD-005,2025-12-02T00:00:00Z,378.0,14.2,491.2,ok,physical_leak_onset,generated_completion,generate_data.py v1.0 seed=42
+DMA-UTT-011,2025-12-02T00:00:00Z,398.0,11.1,405.0,ok,ok,generated_completion,generate_data.py v1.0 seed=42

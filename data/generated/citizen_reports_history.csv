@@ -1,0 +1,130 @@
+report_id,ts,channel,text,language,landmark,dma_id_hint,lat,lon,duplicate_of,record_source,gt_dma_id,gt_complaint_type
+RPT-H-00001,2025-10-15T11:30:00Z,social,মিরপুর-১০ এ ময়লা পানি আসছে,mixed,,DMA-MDP-007,23.8046,90.3671,,generated,DMA-MDP-007,dirty_water
+RPT-H-00002,2025-10-16T19:23:00Z,social,Low pressure near Beri Bandh WASA line,en,Beribadh,DMA-GUL-014,,,,generated,DMA-GUL-014,low_pressure
+RPT-H-00003,2025-10-16T11:32:00Z,call_center,Dhanmondi 27 e pani khub aste ashe,en,Dhanmondi 27,,23.7466,90.3809,,generated,DMA-DHN-003,low_pressure
+RPT-H-00004,2025-10-16T08:36:00Z,call_center,মিরপুর-১২-এ পানির চাপ খুব কম,mixed,,DMA-MDP-019,23.822,90.3563,,generated,DMA-MDP-019,low_pressure
+RPT-H-00005,2025-10-17T15:24:00Z,app,Beribandh e moyla pani ashche,mixed,Beribadh,DMA-GUL-014,23.7553,90.371,,generated,DMA-GUL-014,dirty_water
+RPT-H-00006,2025-10-17T15:09:00Z,call_center,Mirpur-10 water only a trickle,en,Mirpur-10,,23.8067,90.3682,,generated,DMA-MDP-007,low_pressure
+RPT-H-00007,2025-10-17T11:15:00Z,app,উত্তরা সেক্টর ৭ এলাকায় পানিতে গন্ধ,bn,Uttara Sector 7,,,,,generated,DMA-UTT-011,dirty_water
+RPT-H-00008,2025-10-18T12:15:00Z,app,উত্তরা সেক্টর ৭ এ ময়লা পানি আসছে,bn,,DMA-UTT-011,,,,generated,DMA-UTT-011,dirty_water
+RPT-H-00009,2025-10-18T22:47:00Z,call_center,"Water bill too high this month, Jatrabari",en,,,23.7112,90.4433,,generated,DMA-JTR-002,billing
+RPT-H-00010,2025-10-18T17:06:00Z,call_center,জনসন রোড রাস্তায় পাইপ ফেটে পানি পড়ছে,bn,,DMA-BRD-005,,,,generated,DMA-BRD-005,visible_leak
+RPT-H-00011,2025-10-18T16:29:00Z,call_center,জনসন রোড এলাকায় পানি নেই,bn,Johnson Road,,,,,generated,DMA-BRD-005,no_water
+RPT-H-00012,2025-10-18T09:45:00Z,social,Johnson Road er line e chap nai,en,,,23.7235,90.4108,,generated,DMA-BRD-005,low_pressure
+RPT-H-00013,2025-10-18T12:31:00Z,ward_booth,পল্লবী এলাকায় পানি নেই,bn,Mirpur-12,,,,,generated,DMA-MDP-019,no_water
+RPT-H-00014,2025-10-19T20:05:00Z,social,Beribadh water only a trickle,en,Beribadh,,23.7558,90.3672,,generated,DMA-GUL-014,low_pressure
+RPT-H-00015,2025-10-19T08:40:00Z,app,যাত্রাবাড়ী এলাকায় পানি নেই,mixed,Jatrabari,,,,,generated,DMA-JTR-002,no_water
+RPT-H-00016,2025-10-19T12:33:00Z,call_center,Jatrabari te pani nei kono,en,,,23.7107,90.4437,,generated,DMA-JTR-002,no_water
+RPT-H-00017,2025-10-19T12:09:00Z,ward_booth,Pallabi er line e chap nai,en,,DMA-MDP-019,23.82,90.3562,,generated,DMA-MDP-019,low_pressure
+RPT-H-00018,2025-10-20T06:01:00Z,app,Beribadh water only a trickle,en,Beribadh,DMA-GUL-014,23.7561,90.3712,,generated,DMA-GUL-014,low_pressure
+RPT-H-00019,2025-10-20T11:46:00Z,app,মিরপুর-১০ এ পানির বিল অনেক বেশি এসেছে,bn,Mirpur-10,DMA-MDP-007,,,,generated,DMA-MDP-007,billing
+RPT-H-00020,2025-10-20T09:39:00Z,call_center,উত্তরা সেক্টর ৭ এ পানি খুব আস্তে আসে,bn,Uttara Sector 7,,23.8734,90.4007,,generated,DMA-UTT-011,low_pressure
+RPT-H-00021,2025-10-20T17:04:00Z,app,পল্লবী এলাকায় পানি নেই,bn,Mirpur-12,DMA-MDP-019,,,,generated,DMA-MDP-019,no_water
+RPT-H-00022,2025-10-21T20:37:00Z,social,মিরপুর ১২ এ পানি খুব আস্তে আসে,mixed,Mirpur-12,,23.82,90.354,,generated,DMA-MDP-019,low_pressure
+RPT-H-00023,2025-10-21T13:49:00Z,app,pallabi e panir bill onek beshi,en,Mirpur-12,,,,,generated,DMA-MDP-019,billing
+RPT-H-00024,2025-10-22T16:31:00Z,call_center,ধানমন্ডি ২৭ রাস্তায় জলাবদ্ধতা,bn,,,23.748,90.383,,generated,DMA-DHN-003,waterlogging
+RPT-H-00025,2025-10-22T09:34:00Z,app,mirpur 10 e sokal theke pani ashe na,mixed,Mirpur-10,DMA-MDP-007,23.8077,90.3674,,generated,DMA-MDP-007,no_water
+RPT-H-00026,2025-10-22T12:49:00Z,ward_booth,যাত্রাবাড়ী পুরো রাত পানি নেই,bn,,,23.7085,90.4413,,generated,DMA-JTR-002,no_water
+RPT-H-00027,2025-10-22T19:41:00Z,app,Taps dry at Motijheel,en,Motijheel,DMA-MOT-012,23.7296,90.4175,,generated,DMA-MOT-012,no_water
+RPT-H-00028,2025-10-22T12:45:00Z,app,পল্লবী এলাকায় পানিতে গন্ধ,bn,Mirpur-12,DMA-MDP-019,,,,generated,DMA-MDP-019,dirty_water
+RPT-H-00029,2025-10-23T15:48:00Z,social,ধানমন্ডি 27 এলাকায় পানি নেই,bn,Dhanmondi 27,DMA-DHN-003,,,,generated,DMA-DHN-003,no_water
+RPT-H-00030,2025-10-23T12:05:00Z,call_center,জনসন রোড এ পানি খুব আস্তে আসে,bn,,,,,,generated,DMA-BRD-005,low_pressure
+RPT-H-00031,2025-10-23T19:08:00Z,app,জনসন রোড এ পানির বিল অনেক বেশি এসেছে,bn,,,,,,generated,DMA-BRD-005,billing
+RPT-H-00032,2025-10-23T11:35:00Z,social,পল্লবী এ ময়লা পানি আসছে,bn,,DMA-MDP-019,,,,generated,DMA-MDP-019,dirty_water
+RPT-H-00033,2025-10-23T11:57:00Z,social,pallabi te pani nei kono,mixed,Mirpur-12,,23.8212,90.3579,,generated,DMA-MDP-019,no_water
+RPT-H-00034,2025-10-24T15:25:00Z,call_center,মিরপুর-১২ এলাকায় পানি নেই,bn,Mirpur-12,DMA-MDP-019,,,,generated,DMA-MDP-019,no_water
+RPT-H-00035,2025-10-25T07:46:00Z,social,মোহাম্মদপুর রাস্তায় জলাবদ্ধতা,bn,Beribadh,DMA-GUL-014,,,,generated,DMA-GUL-014,waterlogging
+RPT-H-00036,2025-10-25T17:22:00Z,ward_booth,বেড়িবাধ এ ময়লা পানি আসছে,mixed,Beribadh,,,,,generated,DMA-GUL-014,dirty_water
+RPT-H-00037,2025-10-25T07:46:00Z,social,Mirpur 10 e pani khub aste ashe,en,Mirpur-10,,,,,generated,DMA-MDP-007,low_pressure
+RPT-H-00038,2025-10-25T21:42:00Z,call_center,মিরপুর ১২ এ পানির বিল অনেক বেশি এসেছে,mixed,,,23.8239,90.3534,,generated,DMA-MDP-019,billing
+RPT-H-00039,2025-10-26T20:58:00Z,social,Uttara e pani khub aste ashe,en,Uttara Sector 7,,23.8778,90.3997,,generated,DMA-UTT-011,low_pressure
+RPT-H-00040,2025-10-26T20:56:00Z,call_center,Pallabi te pani nei kono,en,Mirpur-12,DMA-MDP-019,23.8204,90.3553,,generated,DMA-MDP-019,no_water
+RPT-H-00041,2025-10-26T22:21:00Z,social,পল্লবী পুরো রাত পানি নেই,bn,Mirpur-12,DMA-MDP-019,,,,generated,DMA-MDP-019,no_water
+RPT-H-00042,2025-10-26T20:55:00Z,social,মিরপুর ১২ পুরো রাত পানি নেই,bn,Mirpur-12,,,,,generated,DMA-MDP-019,no_water
+RPT-H-00043,2025-10-26T15:51:00Z,app,পল্লবী এলাকায় পানির চাপ একদম কম,bn,Mirpur-12,DMA-MDP-019,23.8183,90.3576,,generated,DMA-MDP-019,low_pressure
+RPT-H-00044,2025-10-27T12:21:00Z,app,"Water bill too high this month, Mirpur 10",en,Mirpur-10,DMA-MDP-007,,,,generated,DMA-MDP-007,billing
+RPT-H-00045,2025-10-27T18:00:00Z,app,Water gushing from the road at Mirpur 12,en,Mirpur-12,DMA-MDP-019,23.8249,90.3564,,generated,DMA-MDP-019,visible_leak
+RPT-H-00046,2025-10-27T11:09:00Z,ward_booth,Very low water pressure at Pallabi,en,,,23.8227,90.3545,,generated,DMA-MDP-019,low_pressure
+RPT-H-00047,2025-10-28T19:26:00Z,app,মিরপুর ১০-এ সকাল থেকে পানি আসছে না,bn,Mirpur-10,DMA-MDP-007,,,,generated,DMA-MDP-007,no_water
+RPT-H-00048,2025-10-29T16:31:00Z,social,উত্তরা সেক্টর ৭-এ পানির চাপ খুব কম,bn,Uttara Sector 7,,,,,generated,DMA-UTT-011,low_pressure
+RPT-H-00049,2025-10-29T15:54:00Z,app,Dirty water supply at Kadamtali,en,Jatrabari,DMA-JTR-002,,,,generated,DMA-JTR-002,dirty_water
+RPT-H-00050,2025-10-29T17:04:00Z,social,Waterlogging on the road at Kadamtali,en,Jatrabari,,,,,generated,DMA-JTR-002,waterlogging
+RPT-H-00051,2025-10-29T12:07:00Z,social,Smelly water in Johnson Road,en,,DMA-BRD-005,23.7246,90.4119,,generated,DMA-BRD-005,dirty_water
+RPT-H-00052,2025-10-29T13:17:00Z,call_center,মিরপুর ১২ এলাকায় পানি নেই,bn,Mirpur-12,DMA-MDP-019,23.821,90.3581,,generated,DMA-MDP-019,no_water
+RPT-H-00053,2025-10-29T14:52:00Z,call_center,মিরপুর-১২ এ ময়লা পানি আসছে,bn,Mirpur-12,DMA-MDP-019,,,,generated,DMA-MDP-019,dirty_water
+RPT-H-00054,2025-10-30T21:21:00Z,call_center,ধানমন্ডি 27 রাস্তায় জলাবদ্ধতা,bn,Dhanmondi 27,,,,,generated,DMA-DHN-003,waterlogging
+RPT-H-00055,2025-10-30T18:16:00Z,social,কদমতলী রাস্তায় জলাবদ্ধতা,bn,Jatrabari,,,,,generated,DMA-JTR-002,waterlogging
+RPT-H-00056,2025-10-30T15:05:00Z,app,জনসন রোড-এ সকাল থেকে পানি আসছে না,bn,Johnson Road,,23.7236,90.4106,,generated,DMA-BRD-005,no_water
+RPT-H-00057,2025-10-30T19:27:00Z,call_center,"Water bill too high this month, Mirpur 12",en,,,23.8227,90.355,,generated,DMA-MDP-019,billing
+RPT-H-00058,2025-10-31T09:13:00Z,call_center,ধানমন্ডি 27 এলাকায় পানির চাপ একদম কম,bn,Dhanmondi 27,DMA-DHN-003,,,,generated,DMA-DHN-003,low_pressure
+RPT-H-00059,2025-10-31T16:38:00Z,app,মিরপুর ১০ এ ময়লা পানি আসছে,bn,,,23.8071,90.3691,,generated,DMA-MDP-007,dirty_water
+RPT-H-00060,2025-10-31T08:09:00Z,social,মিরপুর-১০ এলাকায় পানি নেই,bn,Mirpur-10,DMA-MDP-007,,,,generated,DMA-MDP-007,no_water
+RPT-H-00061,2025-10-31T12:35:00Z,social,Mirpur 10 no water supply,en,Mirpur-10,,23.807,90.3705,,generated,DMA-MDP-007,no_water
+RPT-H-00062,2025-11-01T15:14:00Z,ward_booth,Waterlogging on the road at Uttara Sector 7,en,Uttara Sector 7,,23.8738,90.4007,,generated,DMA-UTT-011,waterlogging
+RPT-H-00063,2025-11-01T12:31:00Z,social,পল্লবী এ পানির বিল অনেক বেশি এসেছে,bn,Mirpur-12,,23.823,90.3546,,generated,DMA-MDP-019,billing
+RPT-H-00064,2025-11-02T14:46:00Z,social,মতিঝিল এলাকায় পানির চাপ একদম কম,bn,Motijheel,DMA-MOT-012,23.7308,90.4183,,generated,DMA-MOT-012,low_pressure
+RPT-H-00065,2025-11-02T17:04:00Z,call_center,"Water bill too high this month, Pallabi",en,Mirpur-12,DMA-MDP-019,23.824,90.3588,,generated,DMA-MDP-019,billing
+RPT-H-00066,2025-11-03T20:41:00Z,app,উত্তরা সেক্টর ৭ এ রাস্তায় পানি বের হচ্ছে,bn,Uttara Sector 7,DMA-UTT-011,,,,generated,DMA-UTT-011,visible_leak
+RPT-H-00067,2025-11-03T13:11:00Z,call_center,কদমতলী এলাকায় পানিতে গন্ধ,bn,Jatrabari,DMA-JTR-002,23.7123,90.4434,,generated,DMA-JTR-002,dirty_water
+RPT-H-00068,2025-11-04T09:06:00Z,app,বেড়িবাধ এলাকায় পানিতে গন্ধ,bn,,DMA-GUL-014,,,,generated,DMA-GUL-014,dirty_water
+RPT-H-00069,2025-11-04T19:58:00Z,app,Dhanmondi e pani khub aste ashe,en,Dhanmondi 27,DMA-DHN-003,23.7436,90.3828,,generated,DMA-DHN-003,low_pressure
+RPT-H-00070,2025-11-04T07:49:00Z,call_center,kadamtali e pani khub aste ashe,mixed,Jatrabari,DMA-JTR-002,23.7119,90.4421,,generated,DMA-JTR-002,low_pressure
+RPT-H-00071,2025-11-05T14:24:00Z,social,Mirpur-10 er panite gondho,mixed,,,23.8057,90.3678,,generated,DMA-MDP-007,dirty_water
+RPT-H-00072,2025-11-05T21:14:00Z,app,উত্তরা সেক্টর ৭-এ পানির চাপ খুব কম,bn,,,23.8742,90.4007,,generated,DMA-UTT-011,low_pressure
+RPT-H-00073,2025-11-05T11:07:00Z,call_center,"Water bill too high this month, Johnson Road",en,,,,,,generated,DMA-BRD-005,billing
+RPT-H-00074,2025-11-05T11:54:00Z,call_center,mirpur 12 e pani nai,mixed,Mirpur-12,DMA-MDP-019,,,,generated,DMA-MDP-019,no_water
+RPT-H-00075,2025-11-05T16:11:00Z,social,মিরপুর ১২ পুরো রাত পানি নেই,bn,Mirpur-12,DMA-MDP-019,23.8236,90.3568,,generated,DMA-MDP-019,no_water
+RPT-H-00076,2025-11-06T13:13:00Z,social,মোহাম্মদপুর এ পানির বিল অনেক বেশি এসেছে,bn,,DMA-GUL-014,23.7542,90.3662,,generated,DMA-GUL-014,billing
+RPT-H-00077,2025-11-06T18:27:00Z,app,"Water bill too high this month, Jatrabri",en,Jatrabari,DMA-JTR-002,23.7133,90.4409,,generated,DMA-JTR-002,billing
+RPT-H-00078,2025-11-07T10:38:00Z,social,ধানমন্ডি-এ পানির চাপ খুব কম,bn,,DMA-DHN-003,23.7473,90.3812,,generated,DMA-DHN-003,low_pressure
+RPT-H-00079,2025-11-08T07:51:00Z,app,"Water bill too high this month, Jatrabari",en,Jatrabari,,23.7084,90.4423,,generated,DMA-JTR-002,billing
+RPT-H-00080,2025-11-09T19:51:00Z,social,উত্তরা সেক্টর ৭-এ সকাল থেকে পানি আসছে না,bn,Uttara Sector 7,DMA-UTT-011,,,,generated,DMA-UTT-011,no_water
+RPT-H-00081,2025-11-10T16:41:00Z,app,Mirpur-10 e moyla pani ashche,mixed,,DMA-MDP-007,23.8037,90.3664,,generated,DMA-MDP-007,dirty_water
+RPT-H-00082,2025-11-10T16:55:00Z,app,Mirpur-10 water only a trickle,en,Mirpur-10,,,,,generated,DMA-MDP-007,low_pressure
+RPT-H-00083,2025-11-10T12:05:00Z,app,কদমতলী এ পানির বিল অনেক বেশি এসেছে,bn,Jatrabari,DMA-JTR-002,23.712,90.4428,,generated,DMA-JTR-002,billing
+RPT-H-00084,2025-11-10T13:50:00Z,call_center,কদমতলী এলাকায় পানির চাপ একদম কম,bn,Jatrabari,DMA-JTR-002,23.707,90.444,,generated,DMA-JTR-002,low_pressure
+RPT-H-00085,2025-11-11T18:07:00Z,app,মোহাম্মদপুর এ পানির বিল অনেক বেশি এসেছে,bn,,DMA-GUL-014,23.7574,90.3664,,generated,DMA-GUL-014,billing
+RPT-H-00086,2025-11-11T09:49:00Z,social,"Water bill too high this month, Dhanmondi",en,,DMA-DHN-003,,,,generated,DMA-DHN-003,billing
+RPT-H-00087,2025-11-11T08:43:00Z,call_center,ধানমন্ডি-এ পানির চাপ খুব কম,bn,,DMA-DHN-003,,,,generated,DMA-DHN-003,low_pressure
+RPT-H-00088,2025-11-11T11:20:00Z,ward_booth,No water in Johnson Road since morning,en,Johnson Road,DMA-BRD-005,23.7228,90.412,,generated,DMA-BRD-005,no_water
+RPT-H-00089,2025-11-12T07:00:00Z,social,ধানমন্ডি 27 এলাকায় পানিতে গন্ধ,bn,,,23.7452,90.3813,,generated,DMA-DHN-003,dirty_water
+RPT-H-00090,2025-11-12T20:10:00Z,social,উত্তরা সেক্টর ৭-এ পানির চাপ খুব কম,bn,Uttara Sector 7,,,,,generated,DMA-UTT-011,low_pressure
+RPT-H-00091,2025-11-12T11:05:00Z,social,Kadamtali er line e chap nai,en,Jatrabari,DMA-JTR-002,23.7085,90.4417,,generated,DMA-JTR-002,low_pressure
+RPT-H-00092,2025-11-12T17:31:00Z,social,motijheel er line e chap nai,mixed,,DMA-MOT-012,,,,generated,DMA-MOT-012,low_pressure
+RPT-H-00093,2025-11-13T15:50:00Z,social,Mirpur-10 e moyla pani ashche,en,Mirpur-10,,23.8044,90.3664,,generated,DMA-MDP-007,dirty_water
+RPT-H-00094,2025-11-13T12:25:00Z,ward_booth,জনসন রোড-এ পানির চাপ খুব কম,bn,Johnson Road,,23.7258,90.411,,generated,DMA-BRD-005,low_pressure
+RPT-H-00095,2025-11-14T18:33:00Z,social,Taps dry at Mirpur 12,en,Mirpur-12,,23.8227,90.3574,,generated,DMA-MDP-019,no_water
+RPT-H-00096,2025-11-15T17:44:00Z,social,danmondi e panir bill onek beshi,mixed,,DMA-DHN-003,23.7445,90.3823,,generated,DMA-DHN-003,billing
+RPT-H-00097,2025-11-16T16:49:00Z,social,বেড়িবাধ-এ পানির চাপ খুব কম,bn,,,,,,generated,DMA-GUL-014,low_pressure
+RPT-H-00098,2025-11-16T10:31:00Z,call_center,মোহাম্মদপুর এলাকায় পানি নেই,bn,Beribadh,DMA-GUL-014,23.7559,90.3688,,generated,DMA-GUL-014,no_water
+RPT-H-00099,2025-11-16T21:48:00Z,social,মিরপুর ১০-এ সকাল থেকে পানি আসছে না,bn,Mirpur-10,,23.8039,90.3688,,generated,DMA-MDP-007,no_water
+RPT-H-00100,2025-11-17T09:49:00Z,app,Beri Bandh water only a trickle,en,,,23.7587,90.3695,,generated,DMA-GUL-014,low_pressure
+RPT-H-00101,2025-11-17T20:35:00Z,social,beribandh rastay pani jome ache brishtir pore,en,Beribadh,DMA-GUL-014,,,,generated,DMA-GUL-014,waterlogging
+RPT-H-00102,2025-11-17T20:44:00Z,app,Uttara water only a trickle,en,,DMA-UTT-011,,,,generated,DMA-UTT-011,low_pressure
+RPT-H-00103,2025-11-17T22:34:00Z,social,Water gushing from the road at Kadamtali,en,Jatrabari,,23.7102,90.4428,,generated,DMA-JTR-002,visible_leak
+RPT-H-00104,2025-11-17T13:30:00Z,app,Jatrabari er line e chap nai,mixed,Jatrabari,DMA-JTR-002,23.708,90.4439,,generated,DMA-JTR-002,low_pressure
+RPT-H-00105,2025-11-18T19:09:00Z,app,Motijheel water only a trickle,en,,,23.7302,90.4171,,generated,DMA-MOT-012,low_pressure
+RPT-H-00106,2025-11-19T18:31:00Z,social,mohammadpur e pani khub aste ashe,mixed,Beribadh,DMA-GUL-014,,,,generated,DMA-GUL-014,low_pressure
+RPT-H-00107,2025-11-19T19:50:00Z,social,বেড়িবাধ এ পানি খুব আস্তে আসে,bn,Beribadh,,23.7599,90.3672,,generated,DMA-GUL-014,low_pressure
+RPT-H-00108,2025-11-19T21:36:00Z,call_center,Uttara er line e chap nai,mixed,Uttara Sector 7,DMA-UTT-011,,,,generated,DMA-UTT-011,low_pressure
+RPT-H-00109,2025-11-19T14:46:00Z,social,জনসন রোড পুরো রাত পানি নেই,bn,Johnson Road,DMA-BRD-005,,,,generated,DMA-BRD-005,no_water
+RPT-H-00110,2025-11-19T19:23:00Z,app,pallabi e panir chap kom,en,Mirpur-12,,23.8218,90.3543,,generated,DMA-MDP-019,low_pressure
+RPT-H-00111,2025-11-19T10:00:00Z,call_center,পল্লবী এ পানি খুব আস্তে আসে,bn,Mirpur-12,,,,,generated,DMA-MDP-019,low_pressure
+RPT-H-00112,2025-11-20T16:18:00Z,app,Dhanmondi 27 er panite gondho,mixed,,,,,,generated,DMA-DHN-003,dirty_water
+RPT-H-00113,2025-11-21T20:18:00Z,call_center,Dirty water supply at Beribadh,en,Beribadh,,23.7576,90.3681,,generated,DMA-GUL-014,dirty_water
+RPT-H-00114,2025-11-21T12:44:00Z,app,উত্তরা সেক্টর ৭-এ সকাল থেকে পানি আসছে না,bn,Uttara Sector 7,,,,,generated,DMA-UTT-011,no_water
+RPT-H-00115,2025-11-21T15:18:00Z,social,Kadamtali e pani nai,mixed,Jatrabari,DMA-JTR-002,,,,generated,DMA-JTR-002,no_water
+RPT-H-00116,2025-11-22T15:01:00Z,social,dhanmondi e panir chap kom,en,Dhanmondi 27,,,,,generated,DMA-DHN-003,low_pressure
+RPT-H-00117,2025-11-22T06:17:00Z,call_center,পল্লবী রাস্তায় পাইপ ফেটে পানি পড়ছে,mixed,Mirpur-12,DMA-MDP-019,23.8212,90.3533,,generated,DMA-MDP-019,visible_leak
+RPT-H-00118,2025-11-23T21:05:00Z,social,Mirpur-10 water only a trickle,en,Mirpur-10,DMA-MDP-007,23.8075,90.3663,,generated,DMA-MDP-007,low_pressure
+RPT-H-00119,2025-11-23T08:15:00Z,social,মিরপুর-১০ রাস্তায় জলাবদ্ধতা,mixed,,DMA-MDP-007,23.8045,90.3673,,generated,DMA-MDP-007,waterlogging
+RPT-H-00120,2025-11-23T07:31:00Z,call_center,মিরপুর-১০ এ রাস্তায় পানি বের হচ্ছে,bn,Mirpur-10,DMA-MDP-007,,,,generated,DMA-MDP-007,visible_leak
+RPT-H-00121,2025-11-23T06:30:00Z,social,Uttara Sector 7 water only a trickle,en,Uttara Sector 7,DMA-UTT-011,,,,generated,DMA-UTT-011,low_pressure
+RPT-H-00122,2025-11-23T08:15:00Z,social,কদমতলী এ পানির বিল অনেক বেশি এসেছে,bn,,,23.7103,90.4432,,generated,DMA-JTR-002,billing
+RPT-H-00123,2025-11-23T13:28:00Z,app,Waterlogging on the road at Johnson Road,en,Johnson Road,DMA-BRD-005,23.7218,90.4104,,generated,DMA-BRD-005,waterlogging
+RPT-H-00124,2025-11-24T14:52:00Z,social,ধানমন্ডি ২৭ এ পানি খুব আস্তে আসে,bn,Dhanmondi 27,DMA-DHN-003,,,,generated,DMA-DHN-003,low_pressure
+RPT-H-00125,2025-11-24T22:11:00Z,app,কদমতলী রাস্তায় জলাবদ্ধতা,bn,Jatrabari,,23.709,90.4422,,generated,DMA-JTR-002,waterlogging
+RPT-H-00126,2025-11-25T17:39:00Z,social,No water in Dhanmondi Road 27 since morning,en,Dhanmondi 27,,23.7453,90.384,,generated,DMA-DHN-003,no_water
+RPT-H-00127,2025-11-25T15:30:00Z,social,Pollobi e panir bill onek beshi,en,Mirpur-12,,,,,generated,DMA-MDP-019,billing
+RPT-H-00128,2025-11-27T17:36:00Z,app,beribad te pani nei kono,mixed,,DMA-GUL-014,23.7564,90.367,,generated,DMA-GUL-014,no_water
+RPT-H-00129,2025-11-27T22:18:00Z,social,উত্তরা সেক্টর ৭-এ পানির চাপ খুব কম,bn,,,,,,generated,DMA-UTT-011,low_pressure

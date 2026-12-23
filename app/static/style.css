@@ -612,3 +612,6 @@ button.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 
 /* link to the team's Round 1 project */
 .r1link { display: block; font-size: 13px; font-weight: 600; color: inherit; text-align: center; padding: 6px; }
+.r1bar { display: none; margin: 0; padding: 0 6px; font-size: 13px; }
+.r1bar a { color: inherit; font-weight: 600; }
+@media (max-width: 1240px) { .r1link { display: none; } .r1bar { display: block; } }

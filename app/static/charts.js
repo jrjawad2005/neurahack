@@ -156,7 +156,7 @@ const Charts = (() => {
 
   /* ---------- half-circle gauge with an optional "normal" marker ---------- */
   function gauge(o) {
-    const w = o.size || 200, h = w * 0.62, c = w / 2, cy = h - 10, r = w / 2 - 16, th = o.thick || 14;
+    const w = o.size || 200, h = w * 0.62 + 8, c = w / 2, cy = h - 18, r = w / 2 - 16, th = o.thick || 14;
     const f = (x) => Math.max(0, Math.min(1, (x - o.min) / ((o.max - o.min) || 1)));
     const pt = (t, rr = r) => [c - rr * Math.cos(Math.PI * t), cy - rr * Math.sin(Math.PI * t)];
     const arc = (t0, t1) => { const a = pt(t0), b = pt(t1); return `M${a[0]},${a[1]}A${r},${r} 0 0 1 ${b[0]},${b[1]}`; };      // a half circle never needs the large-arc flag
@@ -168,7 +168,7 @@ const Charts = (() => {
     if (o.marker !== undefined && o.marker !== null) { const a = pt(f(o.marker), r + th / 2 + 3), b = pt(f(o.marker), r - th / 2 - 3);
       s += `<line class="gauge-mark" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" data-tip="${E(o.markerLabel || "normal")}"/>`; }
     s += `<text class="gauge-v" x="${c}" y="${cy - 12}" text-anchor="middle">${E(o.text ?? fmt(o.value, 1))}</text><text class="gauge-l" x="${c}" y="${cy + 6}" text-anchor="middle">${E(o.sub || "")}</text>`;
-    s += `<text class="tick" x="${16}" y="${cy + 6}" text-anchor="middle">${E(o.minLabel ?? fmt(o.min))}</text><text class="tick" x="${w - 16}" y="${cy + 6}" text-anchor="middle">${E(o.maxLabel ?? fmt(o.max))}</text>`;
+    s += `<text class="tick" x="${16}" y="${cy + 14}" text-anchor="middle">${E(o.minLabel ?? fmt(o.min))}</text><text class="tick" x="${w - 16}" y="${cy + 14}" text-anchor="middle">${E(o.maxLabel ?? fmt(o.max))}</text>`;
     return s + "</svg>";
   }
 

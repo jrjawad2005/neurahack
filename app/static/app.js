@@ -892,7 +892,7 @@ function renderCaseCharts() {
 }
 function renderCrewCharts(d) {
   draw("crew-load", (w, anim) => Charts.hbars({ w, anim, keys: [{ key: "jobs", name: "Jobs", color: "--c5" }, { key: "free", name: "Free slots", color: "--soft" }],
-    data: d.crews.map((k) => ({ label: k.crew_name, parts: { jobs: k.job_count, free: k.assignable ? k.capacity - k.job_count : 0 }, value: `${k.job_count}/${k.capacity} · ${k.state_label.toLowerCase()}`, act: k.jobs[0] ? `case:${k.jobs[0].case_id}` : undefined, tip: `${k.crew_name}\n${k.state_label}\n${k.job_count} of ${k.capacity} jobs\n${k.staff_on_duty} of ${k.staff_total} staff on duty` })), max: Math.max(...d.crews.map((k) => k.capacity)), labelW: Math.min(190, w * .38), label: "Crew load" }));
+    data: d.crews.map((k) => ({ label: k.crew_name, parts: { jobs: k.job_count, free: k.assignable ? k.capacity - k.job_count : 0 }, value: `${k.job_count}/${k.capacity} · ${k.state_label.toLowerCase()}`, act: k.jobs[0] ? `case:${k.jobs[0].case_id}` : undefined, tip: `${k.crew_name}\n${k.state_label}\n${k.job_count} of ${k.capacity} jobs\n${k.staff_on_duty} of ${k.staff_total} staff on duty` })), max: Math.max(...d.crews.map((k) => k.capacity)), labelW: w < 420 ? Math.min(172, w * .56) : Math.min(190, w * .38), label: "Crew load" }));
   const duty = {}; d.crews.forEach((k) => k.members.forEach((m) => { duty[m.duty_status] = (duty[m.duty_status] || 0) + 1; }));
   const dd = [["on_duty", "--green"], ["off_duty", "--c8"], ["on_leave", "--amber"], ["sick", "--c6"]].map(([k, c]) => ({ label: MEMBER_ST[k], value: duty[k] || 0, color: c })).filter((x) => x.value);
   draw("crew-duty", (w, anim) => `<div class="donut-wrap">${Charts.donut({ size: Math.min(150, w), thick: 16, data: dd, center: { value: duty.on_duty || 0, label: "on duty" }, anim, label: "Staff duty status" })}${Charts.legend(dd)}</div>`);
@@ -1252,7 +1252,7 @@ document.querySelectorAll("[data-role]").forEach((cb) => cb.onchange = () => {
 });
 const howto = $("howto");
 const showHelp = (on) => { howto.classList.toggle("hidden", !on); $("btn-help").setAttribute("aria-expanded", on); store.set("nrw_help_hidden", on ? "0" : "1"); };
-if (store.get("nrw_help_hidden") !== "1") showHelp(true);
+if (store.get("nrw_help_hidden") !== "1" && !matchMedia("(max-width: 760px)").matches) showHelp(true);   // on phones the guide opens from the Help button
 $("howto-close").onclick = () => showHelp(false);
 $("btn-help").onclick = () => showHelp(howto.classList.contains("hidden"));
 if (store.get("nrw_lang") === "bn") { S.lang = "bn"; I18N.set("bn"); document.querySelectorAll("[data-lang]").forEach((x) => { const on = x.dataset.lang === "bn"; x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on); }); }

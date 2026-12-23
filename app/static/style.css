@@ -303,7 +303,8 @@ details.sec[open] { padding-bottom: 10px; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
 .dot.red { background: var(--red); } .dot.amber { background: var(--amber); } .dot.blue { background: var(--blue); } .dot.grey { background: var(--c8); } .dot.purple { background: var(--c3); } .dot.small { width: 7px; height: 7px; }
 .sq { display: inline-block; width: 9px; height: 9px; border: 1.5px solid var(--map-ink); background: var(--map-site); margin-right: 4px; }
-.ltip { font-size: 11px; padding: 1px 5px; }
+.ltip { font-size: 11px; padding: 1px 5px; font-weight: 700; }
+.mini-map { position: relative; z-index: 0; }
 .map-label { font-size: 12px; fill: var(--map-ink); }
 .map-site { fill: var(--map-site); stroke: var(--map-ink); }
 .map-report { fill: var(--c3); opacity: .75; }

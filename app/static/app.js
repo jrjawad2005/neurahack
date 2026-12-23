@@ -462,7 +462,7 @@ function tabReadings(d, it) {
 }
 
 /* ---------- map (Leaflet when available, offline SVG otherwise) ---------- */
-function loadScript(src, ms = 3000) {
+function loadScript(src, ms = 10000) {
   return new Promise((res) => {
     const el = document.createElement("script"); el.src = src; let done = false;
     const fin = (ok) => { if (!done) { done = true; res(ok && !!window.L); } };
@@ -470,13 +470,17 @@ function loadScript(src, ms = 3000) {
     document.head.appendChild(el);
   });
 }
-async function initLeaflet() {
-  if (S.leaflet !== null) return S.leaflet;
+function loadCss(href, ms = 4000) {
+  return new Promise((res) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = l.onerror = res; setTimeout(res, ms); document.head.appendChild(l); });
+}
+let leafletLoad = null;                          // one shared load, even when two maps ask at once
+function initLeaflet() { return leafletLoad || (leafletLoad = loadLeaflet()); }
+async function loadLeaflet() {
   const v = await api("/api/version").catch(() => ({}));
   const sources = [["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]];
   if (v.leaflet_vendored) sources.unshift(["/static/vendor/leaflet/leaflet.js", "/static/vendor/leaflet/leaflet.css"]);
   for (const [js, css] of sources) {
-    if (await loadScript(js)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = css; document.head.appendChild(l); S.leaflet = true; return true; }
+    if (await loadScript(js)) { await loadCss(css); S.leaflet = true; return true; }
   }
   S.leaflet = false; return false;
 }
@@ -488,7 +492,7 @@ async function renderMap() {
     $("map-mode").textContent = "Map tiles © OpenStreetMap (plain background if tiles cannot load)";
     if (!S.lmap) {
       $("map").innerHTML = '<div id="lmap" style="height:100%"></div>';
-      S.lmap = L.map("lmap"); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(S.lmap);
+      S.lmap = L.map("lmap"); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(S.lmap);
       S.lmap.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
       S.llayer = L.layerGroup().addTo(S.lmap);
       S.lmap.fitBounds(m.dmas.map((d) => [d.centroid_lat, d.centroid_lon]), { padding: [30, 30] });
@@ -715,6 +719,40 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 function dayLab(ts) { const d = new Date(String(ts).length <= 10 ? ts + "T00:00:00Z" : ts); return isNaN(d) ? String(ts) : `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; }
 const reduceMotion = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function wOf(el) { return Math.max(220, Math.floor(el.clientWidth || el.getBoundingClientRect().width || 300)); }
+/* Overview map: street map when Leaflet loads, the drawn SVG map otherwise. The map object is kept between refreshes. */
+async function drawOverviewMap() {
+  const m = S.mapData, box = $("ov-map");
+  if (!m) { if (!S.omap) box.innerHTML = `<div class="chart-empty">Map loading…</div>`; return; }
+  if (!(await initLeaflet())) {
+    draw("ov-map", (w) => `<div class="mini-map">${svgMap(m, { W: w, H: 300, sel: S.sel, byPriority: true, reports: true })}</div>`);
+    return;
+  }
+  if (!box.offsetParent) return;                 // hidden: drawn when its section is shown
+  const at = (d) => [d.centroid_lat, d.centroid_lon];
+  const fit = () => { S.omap.invalidateSize(); S.omap.fitBounds(m.dmas.map(at), { padding: [34, 34] }); };
+  if (!S.omap) {
+    box.innerHTML = '<div class="mini-map"><div id="ov-lmap" style="height:100%"></div></div>';
+    // one finger scrolls the page on phones; two fingers zoom and move the map
+    S.omap = L.map("ov-lmap", { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomSnap: 0.25 });
+    S.omap.attributionControl.setPrefix(false);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(S.omap);
+    S.olayer = L.layerGroup().addTo(S.omap);
+    fit();
+    new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== S.omapW) { S.omapW = box.clientWidth; fit(); } }).observe(box);
+  }
+  S.olayer.clearLayers();
+  for (const d of m.dmas) if (d.polygon) L.polygon(d.polygon.map((p) => [p[1], p[0]]), { color: COL[plain(d.verdict)[1]] || COL.grey, weight: 2, fillOpacity: 0.15, interactive: false }).addTo(S.olayer);
+  for (const r of m.reports) L.circleMarker([r.lat, r.lon], { radius: 3, color: cssv("--c3"), weight: 1, fillOpacity: 0.7, interactive: false }).addTo(S.olayer);
+  for (const d of [...m.dmas].sort((a, b) => (a.priority || 0) - (b.priority || 0))) {
+    // label goes left when another area sits close by on the right, so names never overlap
+    const crowded = m.dmas.some((o) => o !== d && o.centroid_lon > d.centroid_lon && o.centroid_lon - d.centroid_lon < 0.03 && Math.abs(o.centroid_lat - d.centroid_lat) < 0.02);
+    const r = 6 + (d.priority || 0) / 8;
+    L.circleMarker(at(d), { radius: r, color: S.sel === d.dma_id ? cssv("--ink") : "#fff", weight: S.sel === d.dma_id ? 3 : 2, fillColor: COL[plain(d.verdict)[1]] || COL.grey, fillOpacity: 0.95 })
+      .bindTooltip(`#${d.rank ?? "-"} ${esc(d.dma_id.slice(4))}`, { permanent: true, direction: crowded ? "left" : "right", offset: [crowded ? -r : r, 0], className: "ltip" })
+      .on("click", () => { setView("desk"); select(d.dma_id); }).addTo(S.olayer);
+  }
+}
+
 function draw(id, fn) {                       // render a chart into #id at its current width; animate only the first time
   const el = typeof id === "string" ? $(id) : id;
   if (!el || !el.offsetParent) return;          // hidden: drawn when its section is shown
@@ -805,7 +843,7 @@ function renderOverview() {
   });
   $("ov-balance-src").textContent = "From: metric (daily readings, all 8 areas). Latest day shown last.";
   // risk map
-  draw("ov-map", (w) => S.mapData ? `<div class="mini-map">${svgMap(S.mapData, { W: w, H: 300, sel: S.sel, byPriority: true, reports: true })}</div>` : `<div class="chart-empty">Map loading…</div>`);
+  drawOverviewMap();
   $("ov-map-src").innerHTML = `<span class="dot red"></span>likely leak <span class="dot amber"></span>check first <span class="dot blue"></span>billing issue <span class="dot grey"></span>normal <span class="dot purple small"></span>complaint`;
   // priority bars
   draw("ov-prio", (w, anim) => Charts.bars({ w, h: 250, anim, data: items.map((it) => ({ label: it.dma_name || it.dma_id, short: it.dma_id.slice(4), value: it.priority, color: vcol(it.verdict), color2: vcol(it.verdict) === "--c8" ? "--c8" : vcol(it.verdict), act: `desk:${it.dma_id}`, sel: it.dma_id === S.sel, tip: `#${it.rank} ${it.dma_name || it.dma_id}\nPriority ${it.priority} / 100\n${plain(it.verdict)[0]}` })), vfmt: F0, minMax: 100, label: "Priority by area" }));

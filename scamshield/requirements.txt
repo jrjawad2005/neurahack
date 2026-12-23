@@ -1,0 +1,5 @@
+fastapi>=0.110
+joblib
+numpy
+scipy
+scikit-learn==1.10.0

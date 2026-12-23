@@ -8,6 +8,8 @@ stays honest when feeds are stale or a model service fails. All data is syntheti
 
 ![architecture](docs/architecture.png)
 
+**Live:** [Leak Priority Desk (final round)](https://neurahack-seven.vercel.app) · [ScamShield BD (Round 1)](https://scamshield-bd.vercel.app), code in [`scamshield/`](scamshield/)
+
 ## 0. Easiest way (no Docker, no typing)
 * **Windows:** install Python 3.12 from python.org (tick *Add python.exe to PATH*), then double-click **`start.bat`**.
   Tests: double-click **`run_tests.bat`**.

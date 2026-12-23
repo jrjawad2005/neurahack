@@ -609,3 +609,6 @@ button.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .src-tag.real { background: var(--green-bg); color: var(--green); }
 #data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
 #data-table td.txt { max-width: 420px; }
+
+/* link to the team's Round 1 project */
+.r1link { display: block; font-size: 13px; font-weight: 600; color: inherit; text-align: center; padding: 6px; }

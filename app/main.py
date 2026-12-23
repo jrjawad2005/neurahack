@@ -150,7 +150,7 @@ def status(request):
     return ok(service.status())
 
 
-SSE_MAX_S = float(os.environ.get("SSE_MAX_S", "300"))      # browsers reconnect automatically after this
+SSE_MAX_S = float(os.environ.get("SSE_MAX_S", "45" if os.environ.get("VERCEL") else "300"))      # browsers reconnect automatically after this
 
 
 async def events(request):

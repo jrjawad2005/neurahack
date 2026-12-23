@@ -7,7 +7,10 @@ import sqlite3
 import threading
 from datetime import datetime, timezone
 
-DB_PATH = os.environ.get("DB_PATH", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "var", "platform.db"))
+# Vercel's disk is read-only except /tmp, so the demo database lives there (it resets whenever Vercel starts a new instance).
+_DEFAULT_DB = ("/tmp/nrw/platform.db" if os.environ.get("VERCEL") else
+               os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "var", "platform.db"))
+DB_PATH = os.environ.get("DB_PATH", _DEFAULT_DB)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL);

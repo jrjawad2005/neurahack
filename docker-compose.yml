@@ -1,0 +1,78 @@
+# One command:  docker compose up --build        (UI: http://localhost:8000)
+# Monitoring:   docker compose --profile monitoring up --build   (Grafana http://localhost:3000, Prometheus :9090)
+# Load test:    docker compose --profile loadtest up --build     (Locust headless 10/25/50 users -> ./loadtest/results)
+services:
+  intel:
+    build: .
+    command: ["python", "-m", "intel.service"]
+    environment:
+      PORT: "8001"
+    ports: ["8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8001/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: ["python", "-m", "app.main"]
+    environment:
+      PORT: "8000"
+      INTEL_URL: "http://intel:8001"
+      DB_PATH: "/srv/var/platform.db"
+      BREAKER_FAIL_MAX: "3"
+      BREAKER_RESET_S: "30"
+    env_file:
+      - path: .env
+        required: false
+    ports: ["8000:8000"]
+    volumes: ["apidata:/srv/var"]
+    depends_on:
+      intel:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    profiles: ["monitoring"]
+    volumes: ["./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    profiles: ["monitoring"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+
+  locust:
+    image: locustio/locust:2.31.8
+    profiles: ["loadtest"]
+    volumes: ["./loadtest:/mnt/loadtest"]
+    working_dir: /mnt/loadtest
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        mkdir -p results &&
+        for u in 10 25 50; do
+          locust -f locustfile.py --headless -u $$u -r $$u -t 30s --host http://api:8000 --csv results/u$$u --only-summary || exit 1;
+        done
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  apidata:
